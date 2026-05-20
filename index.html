@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="si">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -31,8 +31,8 @@
             box-shadow: 0 15px 30px rgba(0,0,0,0.6); margin-bottom: 25px;
             border: 2px solid rgba(255, 255, 255, 0.15);
         }
-        h1 { font-size: 24px; color: #fff; margin: 10px 0; font-weight: 700; letter-spacing: -0.5px; }
-        p { color: #9ca3af; font-size: 14px; margin-bottom: 35px; }
+        h1 { font-size: 24px; color: #fff; margin: 10px 0; font-weight: 700; letter-spacing: -0.5px; text-transform: capitalize; }
+        p { color: #9ca3af; font-size: 15px; margin-bottom: 35px; }
         .btn {
             display: inline-block; width: 100%;
             background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
@@ -55,7 +55,9 @@
 <div class="download-card">
     <img id="poster-img" class="movie-poster" src="" alt="Movie Poster">
     <h1 id="movie-title">Loading Movie...</h1>
+    
     <p>Your Link is Ready for Download</p>
+    
     <button id="download-btn" class="btn">Download Now</button>
 </div>
 
@@ -66,9 +68,13 @@
     const rawName = urlParams.get('name');
     const posterUrl = urlParams.get('poster'); 
 
-    // 1. ෆිල්ම් එකේ නම සෙට් කිරීම (_ ලකුණු අයින් කරලා)
+    // 1. ෆිල්ම් එකේ නම පෙන්වීම (Extension සහ ඉරි කෑලි ඔටෝ අයින් කරලා)
     if(rawName) {
-        document.getElementById('movie-title').innerText = rawName.replaceAll('_', ' ');
+        // .mp4, .mkv වගේ අන්තිමට තියෙන තිත සහ extension එක අයින් කිරීම
+        let cleanName = rawName.substring(0, rawName.lastIndexOf('.')) || rawName;
+        
+        // ඉරි කෑලි (_) වෙනුවට Space දමා ලස්සන කිරීම
+        document.getElementById('movie-title').innerText = cleanName.replaceAll('_', ' ');
     }
     // 2. බැක්ග්‍රවුන්ඩ් එකට සහ මැදට පෝස්ටර් එක සෙට් කිරීම
     if(posterUrl) {
