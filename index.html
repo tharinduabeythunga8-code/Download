@@ -12,13 +12,11 @@
             background-color: #0b0f19; overflow: hidden;
             display: flex; justify-content: center; align-items: center;
         }
-        /* 🎬 බැක්ග්‍රවුන්ඩ් පෝස්ටර් එක බ්ලර් කරන කෑල්ල */
         .blur-background {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
             background-size: cover; background-position: center;
             filter: blur(25px) brightness(30%); transform: scale(1.1); z-index: 1;
         }
-        /* මැද තියෙන ප්‍රධාන කාඩ් එක */
         .download-card {
             position: relative; z-index: 2;
             background: rgba(17, 24, 39, 0.6); backdrop-filter: blur(20px);
@@ -31,7 +29,7 @@
             box-shadow: 0 15px 30px rgba(0,0,0,0.6); margin-bottom: 25px;
             border: 2px solid rgba(255, 255, 255, 0.15);
         }
-        h1 { font-size: 24px; color: #fff; margin: 10px 0; font-weight: 700; letter-spacing: -0.5px; text-transform: capitalize; }
+        h1 { font-size: 24px; color: #fff; margin: 10px 0; font-weight: 700; letter-spacing: -0.5px; }
         p { color: #9ca3af; font-size: 15px; margin-bottom: 35px; }
         .btn {
             display: inline-block; width: 100%;
@@ -55,36 +53,33 @@
 <div class="download-card">
     <img id="poster-img" class="movie-poster" src="" alt="Movie Poster">
     <h1 id="movie-title">Loading Movie...</h1>
-    
     <p>Your Link is Ready for Download</p>
-    
     <button id="download-btn" class="btn">Download Now</button>
 </div>
 
 <script>
-    // URL එකේ තියෙන parameters කියවා ගැනීම
+    // URL Parameters කියවා ගැනීම
     const urlParams = new URLSearchParams(window.location.search);
     const msgId = urlParams.get('id');
-    const rawName = urlParams.get('name');
+    const displayTitle = urlParams.get('title'); // 🚀 සයිට් එකේ පෙන්වන ලස්සන නම
+    const fileName = urlParams.get('file');     // 🚀 ටෙලිග්‍රෑම් එකෙන් ඩවුන්ලෝඩ් වන නම
     const posterUrl = urlParams.get('poster'); 
 
-    // 1. ෆිල්ම් එකේ නම පෙන්වීම (Extension සහ ඉරි කෑලි ඔටෝ අයින් කරලා)
-    if(rawName) {
-        // .mp4, .mkv වගේ අන්තිමට තියෙන තිත සහ extension එක අයින් කිරීම
-        let cleanName = rawName.substring(0, rawName.lastIndexOf('.')) || rawName;
-        
-        // ඉරි කෑලි (_) වෙනුවට Space දමා ලස්සන කිරීම
-        document.getElementById('movie-title').innerText = cleanName.replaceAll('_', ' ');
+    // 1. සයිට් එකේ පෙන්වන නම සෙට් කිරීම
+    if(displayTitle) {
+        document.getElementById('movie-title').innerText = decodeURIComponent(displayTitle).replaceAll('_', ' ');
     }
-    // 2. බැක්ග්‍රවුන්ඩ් එකට සහ මැදට පෝස්ටර් එක සෙට් කිරීම
+    
+    // 2. බැක්ග්‍රවුන්ඩ් එක සහ පෝස්ටර් සෙට් කිරීම
     if(posterUrl) {
         document.getElementById('bg-layer').style.backgroundImage = `url('${posterUrl}')`;
         document.getElementById('poster-img').src = posterUrl;
     }
-    // 3. බටන් එක එබුවම ඔයාගේ Render එකෙන් ඩවුන්ලෝඩ් වීම
+    
+    // 3. ඩවුන්ලෝඩ් බටන් එක
     document.getElementById('download-btn').addEventListener('click', () => {
-        if(msgId && rawName) {
-            window.location.href = `https://my-4gb-stream-bot.onrender.com/download/${msgId}/${rawName}`;
+        if(msgId && fileName) {
+            window.location.href = `https://my-4gb-stream-bot.onrender.com/download/${msgId}/${fileName}`;
         } else {
             alert("Download Link Error!");
         }
